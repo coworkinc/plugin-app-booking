@@ -128,11 +128,13 @@ export default function BookingsPage() {
 			<div className="flex min-w-0 flex-1 items-center justify-between gap-3">
 				<h1 className="truncate text-xl font-semibold text-fg">{t("calendar.bookings")}</h1>
 				<div className="flex shrink-0 items-center gap-2 max-md:pr-2">
-					<Button asChild variant="round" size="round" className={headerButtonClass}>
-						<Link href={`/c/${username}`} target="_blank" rel="noopener noreferrer" aria-label={t("booking.openPage", { name: username })}>
-							<ExternalLink size={20} aria-hidden="true" />
-						</Link>
-					</Button>
+					{username && (
+						<Button asChild variant="round" size="round" className={headerButtonClass}>
+							<Link href={`/c/${username}`} target="_blank" rel="noopener noreferrer" aria-label={t("booking.openPage", { name: username })}>
+								<ExternalLink size={20} aria-hidden="true" />
+							</Link>
+						</Button>
+					)}
 					<Button type="button" onClick={startCreate} disabled={!currentUserId} className={clsx("rounded-full", mobilePrimaryActionClass)}><Plus size={18} />{t("booking.newEvent")}</Button>
 				</div>
 			</div>,
