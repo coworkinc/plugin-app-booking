@@ -114,11 +114,11 @@ export default function PublicBookingEventPage() {
 					<aside className="min-w-0 border-b border-neutral-200 p-7 max-sm:p-5 sm:p-9 lg:min-h-0 lg:overflow-y-auto lg:border-b-0 flex flex-col border-r">
 						<h1 className="text-xl font-semibold tracking-tight">{event.name}</h1>
 
-						{event.description && <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-neutral-600">{event.description}</p>}
+						{event.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-fg-secondary">{event.description}</p>}
 
 						<div className="mt-4 space-y-5 text-sm font-medium text-neutral-600 border-t border-neutral-100 pt-4">
 							<p className="flex items-start gap-3"><Clock3 size={18} className="shrink-0 text-neutral-600" />{t("public.minutes", { count: event.durationMinutes })}</p>
-							{event.location && <p className="flex items-start gap-3"><MapPin size={18} className="shrink-0 text-neutral-600" />{event.location}</p>}
+							{event.location && <p className="flex items-start gap-3"><MapPin size={18} className="shrink-0 text-fg-secondary" /><span className="min-w-0 break-words">{event.location}</span></p>}
 							{selectedSlot && <><p className="flex items-start gap-3"><CalendarDays size={18} className="shrink-0 text-neutral-600" /><span>{formatUserDate(selectedSlot.startsAt, { hour: "numeric", minute: "2-digit", hourCycle: "h23", timeZone })} – {formatUserDate(selectedSlot.endsAt, { hour: "numeric", minute: "2-digit", hourCycle: "h23", timeZone })}, {formatUserDate(selectedSlot.startsAt, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone })}</span></p><p className="flex items-start gap-3"><Globe2 size={18} className="shrink-0 text-neutral-600" />{timeZone.replaceAll("_", " ")}</p></>}
 							{hostName && <p className="flex items-start gap-3"><Users size={18} className="shrink-0 text-neutral-600" /><span>{hostName}</span></p>}
 
