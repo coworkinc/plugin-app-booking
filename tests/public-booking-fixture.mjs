@@ -23,8 +23,8 @@ const entry = join(directory, "entry.mjs");
 await build({
 	stdin: {
 		contents: `
-			export { GET, POST } from "./packages/plugin-app-booking/src/routes/public/booking/[eventId]/route.ts";
-			export { createBookedCalendarEvents, hostBusyChecker } from "./packages/plugin-app-calendar/src/system/lib/calendar/booking-service.ts";
+			export { GET, POST } from "./extensions/plugin-app-booking/src/routes/public/booking/[eventId]/route.ts";
+			export { createBookedCalendarEvents, hostBusyChecker } from "./extensions/plugin-app-calendar/src/system/lib/calendar/booking-service.ts";
 		`,
 		resolveDir: root,
 	},
@@ -48,7 +48,7 @@ await build({
 const { GET, POST, createBookedCalendarEvents, hostBusyChecker } = await import(pathToFileURL(entry).href);
 
 const { migrations } = JSON.parse(readFileSync(join(root, "src/lib/migrations/bundle.json"), "utf8"));
-const reservationsMigration = readFileSync(join(root, "packages/plugin-app-booking/migrations/sqlite/0001_bookings.sql"), "utf8").split("--> statement-breakpoint");
+const reservationsMigration = readFileSync(join(root, "extensions/plugin-app-booking/migrations/sqlite/0001_bookings.sql"), "utf8").split("--> statement-breakpoint");
 const url = "https://mail.example/api/public/booking/intro?username=host";
 const context = { params: Promise.resolve({ eventId: "intro" }) };
 

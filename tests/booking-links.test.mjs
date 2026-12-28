@@ -4,7 +4,7 @@ import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { loadComponent } from "../../../tests/helpers/dom-component.mjs";
 
-const { default: BookingPage } = await loadComponent("packages/plugin-app-booking/src/pages/booking/page.tsx", {
+const { default: BookingPage } = await loadComponent("extensions/plugin-app-booking/src/pages/booking/page.tsx", {
 	"next/link": `export default function Link(props) { return <a {...props} />; }`,
 	"@/components/app-toaster": `export function AppToaster() { return null; }`,
 	"@/components/language-provider": `const t = (key) => key; export const useLanguage = () => ({ t });`,

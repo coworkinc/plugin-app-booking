@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import test, { after } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
+import { DEFAULT_PLUGINS } from "../../../scripts/resolve-plugins-utils.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 const directory = mkdtempSync(join(root, "node_modules", "mailflare-app-registers-"));
@@ -18,7 +19,7 @@ await build({
 			export { transferAccountData } from "./src/lib/accounts/deletion.ts";
 			export { activeTools, registerPluginMcpTools } from "./src/lib/tools/registry.ts";
 			export { loadDavArea } from "./src/lib/dav/area.ts";
-			export { availableBookingSlots } from "./packages/plugin-app-booking/src/system/lib/booking/availability.ts";
+			export { availableBookingSlots } from "./extensions/plugin-app-booking/src/system/lib/booking/availability.ts";
 		`,
 		resolveDir: root,
 		sourcefile: "app-registers-entry.ts",
@@ -34,7 +35,9 @@ const m = await import(pathToFileURL(join(directory, "entry.mjs")).href);
 const plugin = (id) => m.plugins.find((item) => item.id === id);
 const entry = (id, register, entryId) => plugin(id).registers[register].find((item) => item.id === entryId);
 
-async function fixture(t, off = []) {
+async function fixture(t, turnedOff = []) {
+	// Apps an installation added itself have their own tables, so they stay off here.
+	const off = [...turnedOff, ...m.plugins.map((item) => item.id).filter((id) => !(id in DEFAULT_PLUGINS))];
 	const database = new m.SqliteDatabase(":memory:");
 	t.after(() => database.db.close());
 	await m.applyMigrations(database, join(root, "drizzle/migrations"));
