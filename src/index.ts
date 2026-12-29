@@ -12,6 +12,14 @@ export default definePlugin({
 	description: "Public booking pages and availability.",
 	capabilities: [],
 	registers: {
+		// Off until the administrator switches one on. Never the page's title or anything about a guest.
+		activities: [
+			{ type: "booking.page_created", label: "Booking page created" },
+			{ type: "booking.page_changed", label: "Booking page changed" },
+			{ type: "booking.page_deleted", label: "Booking page deleted" },
+			{ type: "booking.created", label: "Booking made" },
+			{ type: "booking.cancelled", label: "Booking cancelled" },
+		],
 		"app.badge": async (ctx) => (await import("./system/lib/booking/badge")).upcomingBookingCount(ctx),
 	},
 });
