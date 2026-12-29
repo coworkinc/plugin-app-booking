@@ -2,6 +2,8 @@
 
 Booking: a [Mailflare](https://github.com/coworkinc/mailflare) plugin.
 
+<img src="screenshots/booking.png" alt="Booking">
+
 List it in Mailflare's `mailflare.config.json`; the build downloads it:
 
 ```json
